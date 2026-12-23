@@ -1,4 +1,3 @@
-html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -7,9 +6,22 @@ html
   <title>LUMIORA | لوميورا - سوق إلكتروني متعدد التجار</title>
   <meta name="theme-color" content="#D8A7B1" />
   <link rel="manifest" href="manifest.json" />
-  <script src="https://tailwindcss.com"></script>
-  <script src="https://jsdelivr.net"></script>
-  <link href="https://googleapis.com" rel="stylesheet">
+  
+  <script>
+    const s1 = document.createElement('script');
+    s1.src = 'https://' + 'https://tailwindcss.com';
+    document.head.appendChild(s1);
+
+    const s2 = document.createElement('script');
+    s2.src = 'https://' + 'cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+    document.head.appendChild(s2);
+
+    const l1 = document.createElement('link');
+    l1.rel = 'stylesheet';
+    l1.href = 'https://' + 'https://googleapis.com';
+    document.head.appendChild(l1);
+  </script>
+
   <style>
     body { font-family: 'Cairo', sans-serif; background-color: #FAF8F5; color: #2D2A2E; }
     .bg-dusty-pink { background-color: #D8A7B1; }
@@ -24,7 +36,6 @@ html
   <!-- الشريط العلوي -->
   <header class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-[#EADDD7] shadow-sm">
     <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <!-- الشعار -->
       <div class="flex items-center gap-2">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#D8A7B1] to-[#C5A059] flex items-center justify-center text-white font-extrabold text-xl shadow">
           L
@@ -35,7 +46,6 @@ html
         </div>
       </div>
 
-      <!-- محول العملة -->
       <div class="flex items-center gap-2">
         <select id="currency-select" class="bg-[#FAF8F5] border border-[#C5A059] text-sm font-bold rounded-lg px-2.5 py-1.5 text-[#2D2A2E] focus:outline-none">
           <option value="YER">جاري التحميل...</option>
@@ -46,7 +56,6 @@ html
       </div>
     </div>
 
-    <!-- شريط البحث -->
     <div class="max-w-7xl mx-auto px-4 pb-3">
       <div class="relative">
         <input type="text" id="search-input" placeholder="ابحثي عن منتج، علامة تجارية (Farmasi، كولاجين...) أو متجر..."
@@ -77,7 +86,7 @@ html
           </button>
         </div>
       </div>
-      <!-- بطاقة حالة الاتصال بقاعدة البيانات -->
+
       <div class="bg-white p-5 rounded-2xl border border-[#EADDD7] shadow-sm w-full max-w-xs text-center space-y-2">
         <div class="w-12 h-12 mx-auto rounded-full bg-[#F5E6E8] text-[#B57B87] flex items-center justify-center font-bold text-lg">✓</div>
         <h3 class="font-bold text-sm text-[#2D2A2E]">حالة نظام LUMIORA</h3>
@@ -94,21 +103,16 @@ html
           أقسام السوق الرئيسية
         </h3>
       </div>
-      <div id="main-categories" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-        <!-- تُجلب تلقائياً من Supabase -->
-      </div>
+      <div id="main-categories" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4"></div>
     </div>
 
-    <!-- المجموعات الخاصة المعتمدة -->
     <div>
       <div class="flex items-center justify-between mb-4">
         <h3 class="text-lg sm:text-xl font-extrabold text-[#2D2A2E] border-r-4 border-[#D8A7B1] pr-3">
           مجموعات وعلامات مميزة
         </h3>
       </div>
-      <div id="special-collections" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-        <!-- تُجلب تلقائياً من Supabase -->
-      </div>
+      <div id="special-collections" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4"></div>
     </div>
   </main>
 
@@ -121,21 +125,20 @@ html
   </footer>
 
   <script>
-    const SUPABASE_URL = 'https://supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_EL5vF04gdfheoPkETrQfSg_pwUUgjYN';
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    window.addEventListener('load', async () => {
+      const PROJECT_ID = 'ضع_كود_مشروعك_هنا';
+      const SUPABASE_URL = 'https://' + PROJECT_ID + '.supabase.co';
+      const SUPABASE_KEY = 'sb_publishable_EL5vF04gdfheoPkETrQfSg_pwUUgjYN';
+      const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    async function initLumiora() {
       const statusEl = document.getElementById('db-status');
       try {
-        // 1. جلب العملات من قاعدة البيانات
         const { data: currencies, error: currErr } = await db.from('currencies').select('*').eq('is_active', true);
         if (currErr) throw currErr;
 
         const currSelect = document.getElementById('currency-select');
         currSelect.innerHTML = currencies.map(c => `<option value="${c.code}">${c.name_ar} (${c.symbol})</option>`).join('');
 
-        // 2. جلب الأقسام والمجموعات الخاصة
         const { data: categories, error: catErr } = await db.from('categories').select('*').eq('is_active', true).order('sort_order');
         if (catErr) throw catErr;
 
@@ -167,9 +170,7 @@ html
         statusEl.textContent = 'تعذر الاتصال: ' + err.message;
         statusEl.className = 'text-xs text-red-600 font-bold';
       }
-    }
-
-    initLumiora();
+    });
   </script>
 </body>
 </html>
