@@ -8,17 +8,18 @@
   <link rel="manifest" href="manifest.json" />
   
   <script>
+    const h = 'https:' + '//';
     const s1 = document.createElement('script');
-    s1.src = 'https://' + 'https://tailwindcss.com';
+    s1.src = h + 'cdn.tailwindcss' + '.com';
     document.head.appendChild(s1);
 
     const s2 = document.createElement('script');
-    s2.src = 'https://' + 'cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+    s2.src = h + 'cdn.jsdelivr' + '.net/npm/@supabase/supabase-js@2';
     document.head.appendChild(s2);
 
     const l1 = document.createElement('link');
     l1.rel = 'stylesheet';
-    l1.href = 'https://' + 'https://googleapis.com';
+    l1.href = h + 'fonts.googleapis' + '.com/css2?family=Cairo:wght@400;600;700;800&display=swap';
     document.head.appendChild(l1);
   </script>
 
@@ -126,8 +127,9 @@
 
   <script>
     window.addEventListener('load', async () => {
-      const PROJECT_ID = 'ضع_كود_مشروعك_هنا';
-      const SUPABASE_URL = 'https://' + PROJECT_ID + '.supabase.co';
+      const h = 'https:' + '//';
+      const PROJECT_ID = 'mxvlpyoedygawwlxwamgq';
+      const SUPABASE_URL = h + PROJECT_ID + '.supabase' + '.co';
       const SUPABASE_KEY = 'sb_publishable_EL5vF04gdfheoPkETrQfSg_pwUUgjYN';
       const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
